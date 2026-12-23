@@ -32,6 +32,14 @@ if (!info || !info.exists) {
     throw new Error('no room');
 }
 $('#gate h1').textContent = info.title || '一起做 Scratch';
+if (!document.createElement('canvas').getContext('webgl')) {
+    $('#gate h1').textContent = '這個瀏覽器打不開 Scratch';
+    $('#gate form').hidden = true;
+    $('#gate .load').textContent = '請換最新版的 Chrome 或 Edge';
+    $('#gate .load').hidden = false;
+    throw new Error('no webgl');
+}
+$('#gate form').hidden = false;
 $('#name').value = store.get('bt-name') || '';
 $('#name').focus();
 const name = await new Promise(done => {

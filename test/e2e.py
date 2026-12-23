@@ -1,6 +1,6 @@
-import asyncio, json, sys, urllib.request
+import asyncio, json, os, sys, urllib.request
 from playwright.async_api import async_playwright
-U='http://localhost:8787'
+U=os.environ.get('BT_URL','http://localhost:8787')
 H='''
 window.T={
  ws(){return __bt.workspace().ws}, SB(){return __bt.workspace().SB},
@@ -34,4 +34,4 @@ async def same(tag,*ps):
         for k in list({**a,**b}):
             if a.get(k)!=b.get(k): print('   ',repr(k),a.get(k),'|',b.get(k))
 def new(): return json.load(urllib.request.urlopen(urllib.request.Request(U+'/api/rooms',method='POST',data=b'')))['code']
-async def browser(pw): return await pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader'])
+async def browser(pw): return await pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader'],**({'proxy':{'server':os.environ['HTTPS_PROXY']}} if U.startswith('https') and os.environ.get('HTTPS_PROXY') else {}))
