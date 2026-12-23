@@ -1,0 +1,20 @@
+{
+  "name": "block-together",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "description": "多人即時共編的 Scratch 積木編輯器",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "test": "node --test test/core.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/huninn": "5.3.2",
+    "@scratch/scratch-gui": "16.1.0",
+    "qrcode-generator": "^1.4.4"
+  },
+  "devDependencies": { "wrangler": "^4.177.0" }
+}

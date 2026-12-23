@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一起拼積木</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/font/huninn.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="room">
+<div id="app"></div>
+<div id="bar">
+  <span id="saved" role="status"></span>
+  <div id="people"></div>
+  <button id="history" class="btn ghost">舊版本</button>
+  <button id="share" class="btn">分享</button>
+</div>
+<div id="cursors" aria-hidden="true"></div>
+<div id="dots" aria-hidden="true"></div>
+<div id="offline" role="status" hidden>重新連線中，你的修改會先留著</div>
+<div id="toasts" role="status"></div>
+<dialog id="shareBox">
+  <button class="x" aria-label="關閉">✕</button>
+  <h2>一起編輯</h2>
+  <div id="qr"></div>
+  <p class="code" id="code"></p>
+  <div class="row"><input id="link" readonly aria-label="連結"><button id="copy" class="btn">複製連結</button></div>
+</dialog>
+<dialog id="historyBox">
+  <button class="x" aria-label="關閉">✕</button>
+  <h2>舊版本</h2>
+  <ul id="snaps"></ul>
+</dialog>
+<div id="gate">
+  <div class="card">
+    <img src="/icon.svg" alt="" width="72" height="72">
+    <h1>&nbsp;</h1>
+    <form><input id="name" maxlength="12" placeholder="你的名字" aria-label="你的名字" autocomplete="off"><button class="btn big">進入</button></form>
+    <p class="load" hidden>正在打開編輯器</p>
+    <a class="btn big back" href="/" hidden>回首頁</a>
+  </div>
+</div>
+<script src="/qrcode.js"></script>
+<script type="module" src="/room.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一起拼積木</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/font/huninn.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="home">
+<main>
+  <img class="hero" src="/hero.svg" alt="">
+  <h1>一起拼積木</h1>
+  <p class="sub">好幾個人，同時做同一個 Scratch 作品</p>
+  <button id="new" class="btn big">開新作品</button>
+  <form id="join"><input id="code" maxlength="6" placeholder="輸入 6 碼代碼" aria-label="作品代碼" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="btn big line">加入</button></form>
+  <p id="err" role="alert"></p>
+  <section id="recent" hidden><h2>最近的作品</h2><ul></ul></section>
+</main>
+<footer>編輯器來自 <a href="https://github.com/scratchfoundation/scratch-editor">Scratch 開放原始碼</a>（AGPL-3.0），本站與 Scratch 基金會無關</footer>
+<script type="module">
+const err = t => { document.querySelector('#err').textContent = t; };
+document.querySelector('#new').onclick = async e => {
+  e.target.disabled = true;
+  try {
+    const {code} = await fetch('/api/rooms', {method: 'POST'}).then(r => r.json());
+    location.href = '/r/' + code;
+  } catch { err('連不上，請再試一次'); e.target.disabled = false; }
+};
+document.querySelector('#join').onsubmit = async e => {
+  e.preventDefault();
+  const code = document.querySelector('#code').value.trim().toLowerCase();
+  if (!/^[a-z2-9]{6}$/.test(code)) return err('代碼是 6 個英文或數字');
+  const r = await fetch('/api/r/' + code).then(r => r.json()).catch(() => null);
+  if (r?.exists) location.href = '/r/' + code;
+  else err(r ? '找不到這個代碼' : '連不上，請再試一次');
+};
+let l = [];
+try { l = JSON.parse(localStorage.getItem('bt-recent') || '[]'); } catch {}
+if (l.length) {
+  document.querySelector('#recent').hidden = false;
+  for (const x of l) {
+    const li = document.createElement('li'), a = document.createElement('a'), c = document.createElement('span');
+    a.href = '/r/' + encodeURIComponent(x.code);
+    a.textContent = x.title || '未命名作品';
+    c.textContent = x.code;
+    a.append(c); li.append(a);
+    document.querySelector('#recent ul').append(li);
+  }
+}
+</script>
+</body>
+</html>
